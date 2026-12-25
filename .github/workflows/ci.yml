@@ -6,7 +6,7 @@ jobs:
     env:
       JWT_SECRET: ci-only-not-a-real-secret
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
@@ -17,7 +17,7 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: No databases or env files tracked
         run: |
           test -z "$(git ls-files | grep -E '\.(db|sqlite)$|^\.env$' || true)"
