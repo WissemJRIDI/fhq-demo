@@ -9,8 +9,8 @@ dashboard, seeded with invented roommates so anyone can run it safely.
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Limitations](#limitations)
 
-![Seeded demo: Roommate 1-4, tasks and floor chat](docs/assets/demo.gif)
-*Illustration of the seeded demo state (Roommate 1–4, example.com).*
+![Real capture: login, posts board, tasks, admin create-task and floor chat](docs/assets/demo.gif)
+*Real screen capture of the running demo (headless Chromium, seeded Roommate 1–4 dummy data @example.com) — login, create post, tasks, admin create-task, group chat. [MP4 version](docs/assets/demo.mp4).*
 
 ## Highlights
 
