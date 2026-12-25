@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: ci-only-not-a-real-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push
+      - run: npx prisma db seed
+      - run: npm run build
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No databases or env files tracked
+        run: |
+          test -z "$(git ls-files | grep -E '\.(db|sqlite)$|^\.env$' || true)"
+      - name: No private IPs
+        run: |
+          ! grep -R -E '100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.' app lib contexts pages prisma || true

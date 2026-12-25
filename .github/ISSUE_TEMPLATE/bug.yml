@@ -1,0 +1,7 @@
+name: Bug report
+description: Something broken in the seeded demo
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened? }
+    validations: { required: true }
