@@ -5,14 +5,27 @@ import webpush from 'web-push'
 
 const prisma = new PrismaClient()
 
-// Configure web-push with VAPID keys
-webpush.setVapidDetails(
-  'mailto:demo@example.com',
-  process.env.VAPID_PUBLIC_KEY || 'BEl62iUYgUivxIkv69yViEuiBIa40HI80NM9f4LVrMiHehfXfyYTxIFjHHdwktyKkA8TF8vLG3GCXPzGYpk_ZQU',
-  process.env.VAPID_PRIVATE_KEY || 'your-private-key-here'
+// Configure web-push with VAPID keys when provided. Without them the
+// route must still load (e.g. `next build` in CI, where push is not
+// configured); POST reports 503 instead of crashing at import time.
+const vapidConfigured = Boolean(
+  process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY
 )
+if (vapidConfigured) {
+  webpush.setVapidDetails(
+    'mailto:demo@example.com',
+    process.env.VAPID_PUBLIC_KEY as string,
+    process.env.VAPID_PRIVATE_KEY as string
+  )
+}
 
 export async function POST(request: NextRequest) {
+  if (!vapidConfigured) {
+    return NextResponse.json(
+      { error: 'Push notifications are not configured (VAPID keys missing)' },
+      { status: 503 }
+    )
+  }
   try {
     const user = await getCurrentUser(request)
     if (!user) {
